@@ -1,184 +1,138 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X DREAMS AI</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080d1c;
-  color: white;
-}
-
-header {
-  padding: 22px 15px;
-  text-align: center;
-  background: #111a30;
-  border-bottom: 1px solid #263653;
-}
-
-header h1 {
-  margin: 0;
-  color: #65d9ff;
-  font-size: 30px;
-}
-
-header p {
-  color: #cbd5e1;
-  margin-bottom: 0;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 25px 16px;
-}
-
-.welcome {
-  text-align: center;
-  margin: 15px 0 30px;
-}
-
-.welcome h2 {
-  font-size: 27px;
-}
-
-.welcome p {
-  color: #b9c5d9;
-  line-height: 1.6;
-}
-
-.tools {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.tool {
-  background: #131e36;
-  border: 1px solid #293b5d;
-  border-radius: 15px;
-  padding: 22px 8px;
-  text-align: center;
-}
-
-.tool span {
-  display: block;
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.tool h3 {
-  font-size: 15px;
-  margin: 0;
-}
-
-.label {
-  color: #7dd3fc;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-footer {
-  padding: 24px 12px;
-  text-align: center;
-  color: #9aa9c1;
-  font-size: 13px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X DREAMS AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #07111f;
+      color: #f4f8ff;
+    }
+    header {
+      padding: 22px 16px;
+      text-align: center;
+      background: #0d1b2e;
+      border-bottom: 1px solid #183653;
+    }
+    header h1 { color: #35d9ff; margin: 0 0 8px; }
+    header p { color: #bdcce0; margin: 0; }
+    main { max-width: 760px; margin: auto; padding: 24px 16px; }
+    .panel {
+      background: #0d1b2e;
+      border: 1px solid #24415e;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    h2 { margin-top: 0; }
+    #messages {
+      min-height: 220px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #07111f;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .msg {
+      padding: 12px;
+      border-radius: 12px;
+      margin: 8px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .bot { background: #142b43; }
+    .user { background: #07516a; text-align: right; }
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #34536f;
+      background: #091625;
+      color: white;
+      font: inherit;
+      resize: vertical;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #send { background: #35d9ff; color: #07111f; margin-top: 10px; }
+    #clear { background: #24384d; color: white; margin-top: 10px; margin-left: 6px; }
+    .note { color: #b8c7d8; font-size: 13px; line-height: 1.5; }
+    footer { text-align: center; padding: 24px; color: #9db1c8; }
+  </style>
 </head>
-
 <body>
+  <header>
+    <h1>✦ X DREAMS AI</h1>
+    <p>Your digital workspace for learning, creativity and productivity.</p>
+  </header>
 
-<header>
-  <h1>X DREAMS AI</h1>
-  <p>Imagine. Create. Achieve.</p>
-</header>
+  <main>
+    <section class="panel">
+      <h2>💬 AI Chat Assistant</h2>
+      <div id="messages" aria-live="polite">
+        <div class="msg bot">Namaste! Welcome to X DREAMS AI. Apna sawal neeche likhiye.</div>
+      </div>
 
-<main>
-  <section class="welcome">
-    <h2>Your AI Journey Starts Here ✨</h2>
-    <p>
-      Welcome to X DREAMS AI — your digital workspace
-      for learning, creativity and productivity.
-    </p>
-  </section>
+      <form id="chatForm">
+        <textarea id="question" placeholder="Type your question here..." required></textarea>
+        <button id="send" type="submit">Send Message</button>
+        <button id="clear" type="button">Clear Chat</button>
+      </form>
 
-  <section class="tools">
-    <div class="tool">
-      <span>💬</span>
-      <h3>AI Chatbot</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+      <p class="note">
+        Demo interface: abhi real AI service connected nahi hai.
+        Filhaal aap apna message type karke interface test kar sakte hain.
+      </p>
+    </section>
+  </main>
 
-    <div class="tool">
-      <span>🎨</span>
-      <h3>AI Image Generator</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+  <footer>
+    © 2026 X DREAMS AI<br>
+    A Unit of X Dreams Cyber Cafe
+  </footer>
 
-    <div class="tool">
-      <span>✍️</span>
-      <h3>AI Writer</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+  <script>
+    const form = document.getElementById("chatForm");
+    const question = document.getElementById("question");
+    const messages = document.getElementById("messages");
+    const clearButton = document.getElementById("clear");
 
-    <div class="tool">
-      <span>📚</span>
-      <h3>Study Assistant</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const text = question.value.trim();
+      if (!text) return;
 
-    <div class="tool">
-      <span>💻</span>
-      <h3>Coding Assistant</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+      const userMessage = document.createElement("div");
+      userMessage.className = "msg user";
+      userMessage.textContent = text;
+      messages.appendChild(userMessage);
 
-    <div class="tool">
-      <span>🌐</span>
-      <h3>AI Translator</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+      const reply = document.createElement("div");
+      reply.className = "msg bot";
+      reply.textContent = "Aapka message receive ho gaya. Real AI answers ke liye secure AI backend connect karna abhi baaki hai.";
+      messages.appendChild(reply);
 
-    <div class="tool">
-      <span>📄</span>
-      <h3>Resume Builder</h3>
-      <div class="label">Coming Soon</div>
-    </div>
+      question.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    });
 
-    <div class="tool">
-      <span>📑</span>
-      <h3>PDF Assistant</h3>
-      <div class="label">Coming Soon</div>
-    </div>
-
-    <div class="tool">
-      <span>🎯</span>
-      <h3>Career Guidance</h3>
-      <div class="label">Coming Soon</div>
-    </div>
-
-    <div class="tool">
-      <span>🏢</span>
-      <h3>Business Assistant</h3>
-      <div class="label">Coming Soon</div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  © 2026 X DREAMS AI<br>
-  A Unit of X Dreams Cyber Cafe
-</footer>
-
+    clearButton.addEventListener("click", function() {
+      messages.replaceChildren();
+      const welcome = document.createElement("div");
+      welcome.className = "msg bot";
+      welcome.textContent = "Chat clear ho gayi. Naya sawal poochhiye!";
+      messages.appendChild(welcome);
+    });
+  </script>
 </body>
 </html>
