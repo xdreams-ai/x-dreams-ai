@@ -106,25 +106,45 @@
     const question = document.getElementById("question");
     const messages = document.getElementById("messages");
     const clearButton = document.getElementById("clear");
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-      const text = question.value.trim();
-      if (!text) return;
+  const text = question.value.trim();
+  if (!text) return;
 
-      const userMessage = document.createElement("div");
-      userMessage.className = "msg user";
-      userMessage.textContent = text;
-      messages.appendChild(userMessage);
+  const userMessage = document.createElement("div");
+  userMessage.className = "msg user";
+  userMessage.textContent = text;
+  messages.appendChild(userMessage);
 
-      const reply = document.createElement("div");
-      reply.className = "msg bot";
-      reply.textContent = "Aapka message receive ho gaya. Real AI answers ke liye secure AI backend connect karna abhi baaki hai.";
-      messages.appendChild(reply);
+  const reply = document.createElement("div");
+  reply.className = "msg bot";
+  reply.textContent = "Jawab aa raha hai...";
+  messages.appendChild(reply);
 
-      question.value = "";
-      messages.scrollTop = messages.scrollHeight;
+  question.value = "";
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: text })
     });
+
+    const data = await response.json();
+    reply.textContent =
+      data.reply || data.message || data.error ||
+      "Jawab nahi mil paya.";
+  } catch (error) {
+    reply.textContent =
+      "Backend se connection nahi ho paya.";
+  }
+
+  messages.scrollTop = messages.scrollHeight;
+});
 
     clearButton.addEventListener("click", function() {
       messages.replaceChildren();
