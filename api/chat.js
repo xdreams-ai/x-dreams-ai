@@ -1,4 +1,3 @@
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -14,35 +13,33 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "AI setup is incomplete. Please configure the API key."
+      error: "GEMINI_API_KEY is not configured."
     });
   }
 
   try {
     const response = await fetch(
-      "https://api.openai.com/v1/chat/completions",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
+          "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          model: "gpt-4o-mini",
-          messages: [
-            {
-              role: "system",
-              content: "You are X DREAMS AI, a helpful AI assistant. Answer clearly in the user's language."
-            },
-            {
-              role: "user",
-              content: message.trim()
-            }
-          ]
+          systemInstruction: {
+            parts: [{
+              text: "You are X DREAMS AI, a helpful AI assistant. Answer clearly in the user's language."
+            }]
+          },
+          contents: [{
+            role: "user",
+            parts: [{ text: message.trim() }]
+          }]
         })
       }
     );
@@ -50,17 +47,23 @@ module.exports = async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("Gemini API error:", data);
       return res.status(502).json({
-        error: "AI service request failed. Check the API configuration."
+        error: "Gemini API request failed. Check API settings and quota."
       });
     }
 
-    return res.status(200).json({
-      reply: data.choices?.[0]?.message?.content || "Please try again."
-    });
+    const reply =
+      data.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || "")
+        .join("") || "Please try again.";
+
+    return res.status(200).json({ reply });
   } catch (error) {
+    console.error("Chat API error:", error);
     return res.status(500).json({
       error: "Unable to connect to the AI service."
     });
   }
 };
+
