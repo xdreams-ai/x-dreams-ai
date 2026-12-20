@@ -35,7 +35,7 @@ module.exports = async function handler(req, res) {
             parts: [{
               text: `You are X DREAMS AI, a helpful AI assistant. Answer clearly in the user's language. Today's current date in India is ${new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" })}. For questions about today's date, always use this date. Do not invent current news or government updates. If live information is unavailable, clearly say so.`,
             }]
-          },
+          },      tools: [{ google_search: {} }],
           contents: [{
             role: "user",
             parts: [{ text: message.trim() }]
