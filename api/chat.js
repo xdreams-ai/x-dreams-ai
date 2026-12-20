@@ -22,71 +22,78 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  const today = new Date().toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  const models = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
+  ];
+
   try {
-    const today = new Date().toLocaleDateString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
+    let lastError = "";
 
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text:
-                "You are X DREAMS AI, a helpful AI assistant. " +
-                "Reply clearly in the user's language. " +
-                "Today's date in India is " + today + ". " +
-                "For current news, government schemes, exam dates, " +
-                "results and other changing information, use Google Search " +
-                "when available. Never invent current facts. " +
-                "If you cannot verify information, say so honestly."
-            }]
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
           },
-          contents: [{
-            role: "user",
-            parts: [{
-              text: message.trim()
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text:
+                  "You are X DREAMS AI. Answer clearly in the user's language. " +
+                  "Today's date in India is " + today + ". " +
+                  "Use this date when asked for today's date. " +
+                  "Do not invent current news, recruitment notices, exam dates " +
+                  "or government updates. If live information is unavailable, " +
+                  "say clearly that you cannot verify it."
+              }]
+            },
+            contents: [{
+              role: "user",
+              parts: [{ text: message.trim() }]
             }]
-          }]
-        })
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        lastError =
+          data.error?.message || `HTTP ${response.status}`;
+        continue;
       }
-    );
 
-    const data = await response.json();
+      const reply = (
+        data.candidates?.[0]?.content?.parts || []
+      )
+        .map(part => part.text || "")
+        .join("")
+        .trim();
 
-    if (!response.ok) {
-      console.error("Gemini API error:", data);
+      if (reply) {
+        return res.status(200).json({ reply });
+      }
 
-      return res.status(response.status).json({
-        error:
-          data.error?.message ||
-          "Gemini API request failed."
-      });
+      lastError = "The model returned an empty response.";
     }
 
-    const reply = (
-      data.candidates?.[0]?.content?.parts || []
-    )
-      .map(part => part.text || "")
-      .join("")
-      .trim();
+    console.error("Gemini API error:", lastError);
 
-    if (!reply) {
-      return res.status(502).json({
-        error: "No reply received. Please try again."
-      });
-    }
-
-    return res.status(200).json({ reply });
+    return res.status(502).json({
+      error: "Both free model attempts failed. Please try later.",
+      details: lastError
+    });
 
   } catch (error) {
     console.error("Chat API error:", error);
